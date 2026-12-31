@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>十二顆葡萄</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="跨年夜，對著鏡頭張開嘴巴，隔空吃下 12 顆葡萄，許 12 個願望。">
+<meta name="theme-color" content="#ffffff">
+<!-- 只允許連到下載模型需要的網域。影像不可能從這個頁面被送出去。 -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='12' ry='13' fill='%2355bd92'/%3E%3Cellipse cx='15' cy='16' rx='9' ry='10' fill='%239bdb92'/%3E%3Cellipse cx='11' cy='11' rx='3.4' ry='2.2' fill='%23fff' transform='rotate(-30 11 11)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="cover">
+
+<section id="stage" aria-label="吃葡萄">
+  <video id="video" playsinline webkit-playsinline muted autoplay disablepictureinpicture></video>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="frame" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <button id="tap" type="button" aria-label="吃掉這顆葡萄" hidden></button>
+
+  <div id="hud" role="status">
+    <span class="wish">許個願</span>
+    <span class="count"><b id="eaten">0</b>/12</span>
+  </div>
+  <p id="hint" aria-live="polite"></p>
+  <div id="number" aria-hidden="true"></div>
+  <div id="paused" role="alert" hidden>
+    <strong>看不到你的臉</strong>
+    <span>先暫停一下，把臉移回畫面中間吧</span>
+  </div>
+  <button id="leave" class="small" type="button">離開</button>
+  <button id="mute" class="small" type="button" aria-pressed="false">聲音開</button>
+</section>
+
+<section id="cover">
+  <canvas id="art" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1><span>十二顆</span><span>葡萄</span></h1>
+    <p class="lead">跨年夜，對著鏡頭張開嘴巴，<br>隔空吃下 12 顆葡萄，許 12 個願望。</p>
+    <button id="start" class="big" type="button">開始許願</button>
+    <div id="loading" hidden>
+      <canvas id="dots" role="progressbar" aria-label="模型載入進度" aria-valuemin="0" aria-valuemax="100"></canvas>
+      <p id="loadText" role="status"></p>
+      <button id="skip" class="link" type="button">不用鏡頭，改成點葡萄來吃</button>
+    </div>
+    <p class="note">畫面只在你的瀏覽器裡處理，不會上傳，也不會儲存。</p>
+  </div>
+</section>
+
+<canvas id="cornerL" class="corner" aria-hidden="true"></canvas>
+<canvas id="cornerR" class="corner" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section id="end" role="dialog" aria-labelledby="endTitle" hidden>
+  <div id="card">
+    <p id="year"></p>
+    <h2 id="endTitle">新年快樂！</h2>
+    <p class="lead">12 顆葡萄吃完了，12 個願望都收好了。</p>
+    <div class="row">
+      <button id="again" class="big" type="button">再吃 12 顆</button>
+      <button id="home" class="big soft" type="button">回到封面</button>
+    </div>
+  </div>
+</section>
+
+<p id="toast" role="status" hidden></p>
+
+<noscript>這個頁面需要開啟 JavaScript 才能吃葡萄。</noscript>
+<script src="js/paint.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
